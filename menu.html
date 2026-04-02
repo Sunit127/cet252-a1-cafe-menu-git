@@ -4,162 +4,751 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Restaurant Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Montserrat:wght@200;300;400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
     <style>
+
+        /* ============================================
+           DESIGN STYLE: Grand Brasserie Editorial Menu
+           ============================================
+           Theme: Bold Editorial + Fine Dining Fusion
+           
+           Typography Hierarchy:
+           - Dancing Script     → Decorative accent label
+           - Playfair Display   → All headings & titles
+           - Montserrat         → All body & description text
+           
+           Color Palette:
+           - Midnight Black     : #0a0a0a
+           - Rich Burgundy      : #6b1a1a
+           - Deep Crimson       : #9b2335
+           - Antique Cream      : #f8f3e8
+           - Warm Parchment     : #ede8da
+           - Burnished Gold     : #b8960c
+           - Pale Gold          : #e2c96e
+           - Soft Ivory         : #fdfaf4
+           
+           Layout Style:
+           - Full bleed dark header with oversized title
+           - Emphasized section headings with number tags
+           - Dotted leader lines between item and price
+           - Staggered left accent markers
+           - Footer band with closing tagline
+           ============================================ */
+
+        /* ===== UNIVERSAL RESET ===== */
+        /* Wipes all browser defaults for pixel-perfect control */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        /* ===== BODY ===== */
+        /* Dark textured background simulating premium printed menu paper
+           Multi-layer gradient creates depth and richness */
         body {
-            font-family: 'Georgia', serif;
-            background: linear-gradient(135deg, #e91e63 0%, #ff6b9d 50%, #ff9966 100%);
+            font-family: 'Montserrat', sans-serif;
+            /* Montserrat = clean geometric sans-serif, modern and highly legible */
+            background-color: #0a0a0a;
+            background-image:
+                repeating-linear-gradient(
+                    45deg,
+                    rgba(255,255,255,0.012) 0px,
+                    rgba(255,255,255,0.012) 1px,
+                    transparent 1px,
+                    transparent 8px
+                ),
+                radial-gradient(ellipse at 30% 70%, rgba(107, 26, 26, 0.25) 0%, transparent 55%),
+                radial-gradient(ellipse at 75% 25%, rgba(155, 35, 53, 0.12) 0%, transparent 50%);
+            /* Diagonal micro-grid texture + burgundy glow = premium printed paper feel */
             min-height: 100vh;
             display: flex;
             justify-content: center;
-            align-items: center;
-            padding: 20px;
+            align-items: flex-start;
+            padding: 60px 20px;
         }
 
-        .menu-container {
-            background: #f5f5f5;
+        /* ===== OUTER FRAME ===== */
+        /* Double border frame effect - inner and outer lines
+           Classic editorial print design technique */
+        .menu-frame {
             width: 100%;
-            max-width: 600px;
-            padding: 50px 40px;
-            border-radius: 8px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 720px;
+            position: relative;
+            border: 1px solid rgba(184, 150, 12, 0.4);
+            /* Outer faint gold border */
+            padding: 6px;
+            box-shadow:
+                0 0 0 1px rgba(184, 150, 12, 0.15),
+                0 30px 90px rgba(0, 0, 0, 0.8),
+                0 10px 30px rgba(0, 0, 0, 0.5);
+            /* Multi-layer shadow creates dramatic floating effect */
         }
 
-        .menu-title {
-            font-family: 'Brush Script MT', cursive;
-            font-size: 72px;
+        /* ===== INNER BORDER LINE ===== */
+        /* Second border inside the outer frame
+           Creates double-line frame seen in classic menu printing */
+        .menu-frame::before {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            /* Inset 3px from all sides */
+            border: 1px solid rgba(184, 150, 12, 0.2);
+            /* Slightly more subtle inner line */
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* ===== MAIN MENU CARD ===== */
+        /* Warm parchment background - classic menu paper color
+           Subtle texture through ivory tones */
+        .menu-container {
+            background-color: #fdfaf4;
+            /* Soft ivory - warm and inviting, like aged quality paper */
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* ================================================
+           HEADER SECTION - FULL BLEED DARK DRAMATIC HEADER
+           ================================================
+           Bold statement header with oversized decorative title
+           Full bleed dark = maximum contrast and visual impact */
+        .menu-header {
+            background: linear-gradient(160deg, #0f0f0f 0%, #1a0a0a 40%, #1f0d0d 70%, #0f0f0f 100%);
+            /* Near-black with faint burgundy warmth - dramatic and premium */
+            padding: 65px 60px 55px 60px;
             text-align: center;
-            margin-bottom: 10px;
-            color: #333;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(184, 150, 12, 0.3);
         }
 
-        .menu-hours {
-            text-align: center;
-            font-size: 14px;
-            color: #999;
-            font-style: italic;
-            margin-bottom: 40px;
-        }
-
-        .section-title {
-            font-size: 20px;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #333;
-            padding-bottom: 5px;
-        }
-
-        .menu-item {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 25px;
-        }
-
-        .item-info {
-            flex: 1;
-        }
-
-        .item-name {
-            font-size: 18px;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 5px;
-        }
-
-        .item-description {
-            font-size: 13px;
-            color: #666;
-            font-style: italic;
-            line-height: 1.4;
-        }
-
-        .item-price {
-            font-size: 16px;
-            color: #333;
-            font-weight: bold;
-            margin-left: 20px;
+        /* ===== LARGE BACKGROUND WATERMARK TEXT ===== */
+        /* Giant faint ghost text behind the header
+           Editorial watermark technique used in luxury print design */
+        .menu-header::before {
+            content: 'MENU';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Playfair Display', serif;
+            font-size: 220px;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.025);
+            /* Nearly invisible ghost text - creates layered depth */
+            letter-spacing: 20px;
+            pointer-events: none;
             white-space: nowrap;
         }
 
-        .menu-section {
-            margin-bottom: 40px;
+        /* ===== CORNER DECORATIONS ===== */
+        /* Top-left corner ornament using pseudo element
+           Classic fine dining menu corner detail */
+        .menu-header::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            border-top: 1px solid rgba(184, 150, 12, 0.5);
+            border-left: 1px solid rgba(184, 150, 12, 0.5);
+            /* L-shaped corner line - elegant ornamental detail */
         }
+
+        /* ===== CORNER DECORATION BOTTOM RIGHT ===== */
+        .corner-br {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-bottom: 1px solid rgba(184, 150, 12, 0.5);
+            border-right: 1px solid rgba(184, 150, 12, 0.5);
+            /* Mirrored bottom-right corner detail */
+        }
+
+        /* ===== DANCING SCRIPT ACCENT LABEL ===== */
+        /* Small decorative script above the main title
+           Dancing Script = hand-lettered warmth and personality */
+        .menu-script-label {
+            font-family: 'Dancing Script', cursive;
+            /* Dancing Script = elegant handwritten script - adds artisan feel */
+            font-size: 22px;
+            color: #b8960c;
+            /* Burnished gold - accent color for decorative elements */
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+            opacity: 0.9;
+        }
+
+        /* ===== MAIN MENU TITLE - OVERSIZED EMPHASIS ===== */
+        /* Massive Playfair Display title dominates the header
+           High contrast serif at large size = maximum editorial impact */
+        .menu-title {
+            font-family: 'Playfair Display', serif;
+            /* Playfair Display = high-contrast editorial serif, maximum elegance */
+            font-size: 110px;
+            /* Oversized - bold editorial statement */
+            font-weight: 900;
+            /* Black weight - maximum typographic weight */
+            font-style: italic;
+            /* Italic adds flow and elegance to the heavy weight */
+            color: #f8f3e8;
+            /* Antique cream - warmer than white, easier on dark background */
+            line-height: 0.9;
+            /* Tight line height for bold display typography */
+            letter-spacing: -3px;
+            /* Negative tracking for oversized display type - standard editorial technique */
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            /* Subtle drop shadow adds depth to the large letterforms */
+        }
+
+        /* ===== GOLD STAR ORNAMENT ROW ===== */
+        /* Row of decorative elements below main title
+           Provides visual breathing room between title and hours */
+        .header-ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 22px 0 18px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== ORNAMENT LONG LINES ===== */
+        .header-ornament .orn-line {
+            height: 1px;
+            width: 80px;
+            background: linear-gradient(90deg, transparent, #b8960c 50%, transparent);
+            /* Gold line that fades at edges - classic ornamental rule */
+        }
+
+        /* ===== ORNAMENT DIAMOND DOTS ===== */
+        .header-ornament .orn-dot {
+            width: 5px;
+            height: 5px;
+            background: #b8960c;
+            /* Solid gold dot */
+            transform: rotate(45deg);
+            /* Rotated to diamond shape */
+        }
+
+        /* ===== ORNAMENT SMALL DOTS ===== */
+        .header-ornament .orn-small {
+            width: 3px;
+            height: 3px;
+            background: rgba(184, 150, 12, 0.5);
+            transform: rotate(45deg);
+        }
+
+        /* ===== OPENING HOURS TEXT ===== */
+        /* Small caps style hours in muted gold
+           Montserrat semi-bold with wide tracking = refined label style */
+        .menu-hours {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: rgba(184, 150, 12, 0.7);
+            /* Semi-transparent gold - visible but clearly secondary */
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== BURGUNDY ACCENT BAND ===== */
+        /* Thin rich burgundy stripe below header
+           Acts as a visual transition element between header and body */
+        .accent-band {
+            height: 5px;
+            background: linear-gradient(90deg, #6b1a1a, #9b2335 30%, #b8960c 50%, #9b2335 70%, #6b1a1a);
+            /* Burgundy to crimson to gold to crimson to burgundy
+               Creates a jewel-like iridescent band effect */
+        }
+
+        /* ===== MENU BODY ===== */
+        /* Generous padding with warm parchment background
+           More padding on sides than top for balanced visual weight */
+        .menu-body {
+            padding: 60px 65px;
+            background-color: #fdfaf4;
+            /* Soft ivory matches container */
+        }
+
+        /* ===== SECTION WRAPPER ===== */
+        .menu-section {
+            margin-bottom: 60px;
+        }
+
+        .menu-section:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ================================================
+           SECTION HEADING - MAXIMUM EMPHASIS TREATMENT
+           ================================================
+           Multi-element heading block with number, title, and subtitle
+           This is the most complex and emphasized element in the design */
+
+        /* ===== SECTION HEADING CONTAINER ===== */
+        /* Stacks the section number, title block, and rule line
+           Left-aligned to create strong reading anchor */
+        .section-heading {
+            margin-bottom: 40px;
+            position: relative;
+            padding-left: 25px;
+            /* Left padding for the accent bar */
+        }
+
+        /* ===== LEFT ACCENT BAR ON SECTION HEADING ===== */
+        /* Thick vertical burgundy bar marks the section heading
+           Creates strong left-edge visual anchor */
+        .section-heading::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, #9b2335, #6b1a1a);
+            /* Crimson to burgundy gradient on the accent bar */
+            border-radius: 2px;
+        }
+
+        /* ===== SECTION NUMBER TAG ===== */
+        /* Small number above section title - editorial magazine style
+           Numbers add structure and hierarchy to the menu layout */
+        .section-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: #9b2335;
+            /* Crimson matches accent bar color */
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        /* ===== SECTION TITLE - LARGE EMPHASIZED HEADING ===== */
+        /* Playfair Display italic bold for maximum section emphasis
+           Large size creates strong visual hierarchy over menu items */
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            /* Large display size - clearly dominant heading */
+            font-weight: 700;
+            font-style: italic;
+            /* Italic adds elegance and movement to the heading */
+            color: #0a0a0a;
+            /* Near-black - maximum contrast on ivory background */
+            line-height: 1;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+
+        /* ===== SECTION SUBTITLE ===== */
+        /* Small descriptive line below section title
+           Adds detail and rounds out the heading block */
+        .section-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            font-weight: 300;
+            letter-spacing: 2.5px;
+            color: #9b8c7e;
+            /* Warm muted brown - clearly secondary */
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            display: block;
+        }
+
+        /* ===== RULE LINE AFTER HEADING ===== */
+        /* Full-width horizontal rule below the heading block
+           Creates clean separation between heading and items */
+        .section-rule {
+            height: 1px;
+            background: linear-gradient(90deg, #9b2335 0%, #ede8da 60%, transparent 100%);
+            /* Starts crimson and fades to parchment - dynamic rule effect */
+        }
+
+        /* ===== INDIVIDUAL MENU ITEM ===== */
+        /* Flex row with item info on left and price on right
+           Dotted leader line fills the gap between name and price */
+        .menu-item {
+            display: flex;
+            align-items: baseline;
+            /* Baseline alignment keeps text on same reading line */
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+            /* Very faint separator between items */
+            position: relative;
+            gap: 10px;
+        }
+
+        /* ===== LAST ITEM NO BORDER ===== */
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        /* ===== ITEM NUMBER BULLET ===== */
+        /* Small number before each item name
+           Continues the numbered section editorial system */
+        .item-bullet {
+            font-family: 'Playfair Display', serif;
+            font-size: 11px;
+            font-weight: 400;
+            color: rgba(155, 35, 53, 0.4);
+            /* Faint crimson - subtle supporting detail */
+            min-width: 18px;
+            padding-top: 1px;
+        }
+
+        /* ===== ITEM INFORMATION LEFT SIDE ===== */
+        .item-info {
+            flex: 1;
+            min-width: 0;
+            /* Allows flex item to shrink properly */
+        }
+
+        /* ===== ITEM NAME ===== */
+        /* Playfair Display for item names - maintains heading font consistency
+           Normal weight at mid-size creates clear secondary hierarchy */
+        .item-name {
+            font-family: 'Playfair Display', serif;
+            /* Keeps item names in the same font family as headings */
+            font-size: 17px;
+            font-weight: 700;
+            color: #1a1008;
+            /* Very dark warm brown - rich and warm */
+            margin-bottom: 5px;
+            letter-spacing: 0.2px;
+        }
+
+        /* ===== ITEM DESCRIPTION ===== */
+        /* Montserrat light for descriptions
+           Thin weight and muted color = clearly subordinate text */
+        .item-description {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 300;
+            color: #8a7a6a;
+            /* Warm medium gray with brown tone - matches parchment theme */
+            line-height: 1.6;
+            letter-spacing: 0.3px;
+        }
+
+        /* ===== DOTTED LEADER BETWEEN NAME AND PRICE ===== */
+        /* Repeating dots fill the space between item name and price
+           Classic typesetting technique used in menus and tables of contents */
+        .item-leader {
+            flex: 1;
+            border-bottom: 2px dotted rgba(155, 35, 53, 0.2);
+            /* Dotted crimson leader line */
+            margin-bottom: 7px;
+            /* Aligns with item name baseline */
+            min-width: 20px;
+        }
+
+        /* ===== ITEM PRICE ===== */
+        /* Playfair Display bold for prices - matches item names
+           Crimson color makes prices immediately identifiable */
+        .item-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: #9b2335;
+            /* Deep crimson price color - stands out without being garish */
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== SECTION DIVIDER ORNAMENT ===== */
+        /* Decorative ornamental row between sections
+           Replaces plain horizontal rule with an elegant typographic ornament */
+        .divider-ornament {
+            text-align: center;
+            padding: 30px 0;
+            position: relative;
+        }
+
+        /* ===== LINES FLANKING THE ORNAMENT ===== */
+        .divider-ornament::before,
+        .divider-ornament::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 35%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(155, 35, 53, 0.3));
+        }
+
+        .divider-ornament::before {
+            left: 0;
+        }
+
+        .divider-ornament::after {
+            right: 0;
+            background: linear-gradient(90deg, rgba(155, 35, 53, 0.3), transparent);
+            /* Mirror of the left line */
+        }
+
+        /* ===== ORNAMENT SYMBOL ===== */
+        .divider-ornament span {
+            font-family: 'Dancing Script', cursive;
+            font-size: 28px;
+            color: rgba(155, 35, 53, 0.35);
+            /* Faint crimson decorative script character */
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== FOOTER BAND ===== */
+        /* Dark closing band mirrors the header for visual bookending
+           Tagline and establishment details close the menu elegantly */
+        .menu-footer {
+            background: linear-gradient(160deg, #0f0f0f 0%, #1a0a0a 50%, #0f0f0f 100%);
+            /* Same gradient as header for visual consistency */
+            padding: 30px 60px;
+            text-align: center;
+            border-top: 1px solid rgba(184, 150, 12, 0.3);
+            position: relative;
+        }
+
+        /* ===== FOOTER TOP CORNER DETAILS ===== */
+        .menu-footer::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 25px;
+            height: 25px;
+            border-top: 1px solid rgba(184, 150, 12, 0.4);
+            border-left: 1px solid rgba(184, 150, 12, 0.4);
+        }
+
+        .menu-footer::after {
+            content: '';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 25px;
+            height: 25px;
+            border-top: 1px solid rgba(184, 150, 12, 0.4);
+            border-right: 1px solid rgba(184, 150, 12, 0.4);
+        }
+
+        /* ===== FOOTER TAGLINE ===== */
+        .footer-tagline {
+            font-family: 'Dancing Script', cursive;
+            font-size: 20px;
+            color: rgba(184, 150, 12, 0.7);
+            margin-bottom: 8px;
+        }
+
+        /* ===== FOOTER SMALL TEXT ===== */
+        .footer-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 9px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(248, 243, 232, 0.3);
+        }
+
+        /* ============================================
+           DESIGN PRINCIPLES APPLIED:
+           ============================================
+           1. EDITORIAL HIERARCHY  : 5 levels of type size create strong order
+           2. HEADING EMPHASIS     : Section titles at 38px with accent bar = dominant
+           3. WATERMARK DEPTH      : Ghost 'MENU' text adds editorial layer
+           4. DOUBLE FRAME BORDER  : Classic print menu framing technique
+           5. LEADER DOTS          : Traditional typographic tool for menus/contents
+           6. NUMBERED SYSTEM      : Section + item numbers add editorial structure
+           7. COLOR BOOKENDING     : Dark header + dark footer frames ivory body
+           8. ACCENT BAND          : Jewel-like gradient stripe = transition element
+           9. THREE FONT SYSTEM    : Script + Serif + Sans = complete type palette
+           10. CORNER ORNAMENTS    : Classical print design decorative detail
+           ============================================ */
+
     </style>
 </head>
 <body>
-    <div class="menu-container">
-        <h1 class="menu-title">Menu</h1>
-        <p class="menu-hours">Open from 8am to 9pm every day</p>
 
-        <div class="menu-section">
-            <h2 class="section-title">Sandwiches and wraps</h2>
-            
-            <div class="menu-item">
-                <div class="item-info">
-                    <div class="item-name">Ham and Cheese</div>
-                    <div class="item-description">Cooked ham, cheddar cheese slices, wholemeal bread</div>
-                </div>
-                <div class="item-price">£2.95</div>
-            </div>
+    <!-- ===== DOUBLE BORDER OUTER FRAME ===== -->
+    <div class="menu-frame">
 
-            <div class="menu-item">
-                <div class="item-info">
-                    <div class="item-name">Hummus and Feta</div>
-                    <div class="item-description">Roasted red pepper hummus, feta, salad, rye bread</div>
-                </div>
-                <div class="item-price">£3.95</div>
-            </div>
+        <!-- ===== MAIN MENU CARD ===== -->
+        <div class="menu-container">
 
-            <div class="menu-item">
-                <div class="item-info">
-                    <div class="item-name">Egg classic</div>
-                    <div class="item-description">Free range eggs, mayo, malted granary bread</div>
-                </div>
-                <div class="item-price">£1.95</div>
-            </div>
+            <!-- ===== FULL BLEED DARK HEADER ===== -->
+            <div class="menu-header">
 
-            <div class="menu-item">
-                <div class="item-info">
-                    <div class="item-name">Chicken wrap</div>
-                    <div class="item-description">Chargrilled chicken, garlic mayo, shredded lettuce, plain wrap</div>
+                <!-- Bottom-right corner ornament -->
+                <div class="corner-br"></div>
+
+                <!-- Dancing Script accent label above title -->
+                <p class="menu-script-label">Artisan Brasserie</p>
+
+                <!-- Oversized Playfair Display italic bold title -->
+                <h1 class="menu-title">Menu</h1>
+
+                <!-- Gold ornament row with diamonds and fading lines -->
+                <div class="header-ornament">
+                    <div class="orn-line"></div>
+                    <div class="orn-small"></div>
+                    <div class="orn-dot"></div>
+                    <div class="orn-small"></div>
+                    <div class="orn-line"></div>
                 </div>
-                <div class="item-price">£1.95</div>
+
+                <!-- Opening hours in spaced uppercase gold text -->
+                <p class="menu-hours">Open from 8am to 9pm &nbsp;·&nbsp; Seven Days a Week</p>
+
             </div>
+            <!-- END HEADER -->
+
+            <!-- ===== JEWEL ACCENT BAND ===== -->
+            <div class="accent-band"></div>
+
+            <!-- ===== MENU BODY ===== -->
+            <div class="menu-body">
+
+                <!-- ================================================
+                     SANDWICHES AND WRAPS SECTION
+                     ================================================ -->
+                <div class="menu-section">
+
+                    <!-- Emphasized section heading block -->
+                    <div class="section-heading">
+                        <span class="section-number">01 &nbsp;—&nbsp; Selection</span>
+                        <h2 class="section-title">Sandwiches & Wraps</h2>
+                        <span class="section-subtitle">Freshly prepared each morning with artisan breads</span>
+                        <div class="section-rule"></div>
+                    </div>
+
+                    <!-- Ham and Cheese -->
+                    <div class="menu-item">
+                        <span class="item-bullet">i.</span>
+                        <div class="item-info">
+                            <div class="item-name">Ham and Cheese</div>
+                            <div class="item-description">Cooked ham, cheddar cheese slices, wholemeal bread</div>
+                        </div>
+                        <div class="item-leader"></div>
+                        <div class="item-price">£2.95</div>
+                    </div>
+
+                    <!-- Hummus and Feta -->
+                    <div class="menu-item">
+                        <span class="item-bullet">ii.</span>
+                        <div class="item-info">
+                            <div class="item-name">Hummus and Feta</div>
+                            <div class="item-description">Roasted red pepper hummus, feta, salad, rye bread</div>
+                        </div>
+                        <div class="item-leader"></div>
+                        <div class="item-price">£3.95</div>
+                    </div>
+
+                    <!-- Egg Classic -->
+                    <div class="menu-item">
+                        <span class="item-bullet">iii.</span>
+                        <div class="item-info">
+                            <div class="item-name">Egg Classic</div>
+                            <div class="item-description">Free range eggs, mayo, malted granary bread</div>
+                        </div>
+                        <div class="item-leader"></div>
+                        <div class="item-price">£1.95</div>
+                    </div>
+
+                    <!-- Chicken Wrap -->
+                    <div class="menu-item">
+                        <span class="item-bullet">iv.</span>
+                        <div class="item-info">
+                            <div class="item-name">Chicken Wrap</div>
+                            <div class="item-description">Chargrilled chicken, garlic mayo, shredded lettuce, plain wrap</div>
+                        </div>
+                        <div class="item-leader"></div>
+                        <div class="item-price">£1.95</div>
+                    </div>
+
+                </div>
+                <!-- END SANDWICHES SECTION -->
+
+                <!-- Decorative Dancing Script divider ornament -->
+                <div class="divider-ornament">
+                    <span>❧</span>
+                </div>
+
+                <!-- ================================================
+                     SOUPS SECTION
+                     ================================================ -->
+                <div class="menu-section">
+
+                    <!-- Emphasized section heading block -->
+                    <div class="section-heading">
+                        <span class="section-number">02 &nbsp;—&nbsp; Selection</span>
+                        <h2 class="section-title">Artisan Soups</h2>
+                        <span class="section-subtitle">Slow-cooked daily with seasonal ingredients</span>
+                        <div class="section-rule"></div>
+                    </div>
+
+                    <!-- Carrot and Coriander -->
+                    <div class="menu-item">
+                        <span class="item-bullet">i.</span>
+                        <div class="item-info">
+                            <div class="item-name">Carrot and Coriander</div>
+                            <div class="item-description">Warming carrot and coriander seed soup with spices</div>
+                        </div>
+                        <div class="item-leader"></div>
+                        <div class="item-price">£2.50</div>
+                    </div>
+
+                    <!-- Lentil -->
+                    <div class="menu-item">
+                        <span class="item-bullet">ii.</span>
+                        <div class="item-info">
+                            <div class="item-name">Lentil</div>
+                            <div class="item-description">Hearty red lentil soup with a dash of sour cream</div>
+                        </div>
+                        <div class="item-leader"></div>
+                        <div class="item-price">£2.50</div>
+                    </div>
+
+                    <!-- Tomato -->
+                    <div class="menu-item">
+                        <span class="item-bullet">iii.</span>
+                        <div class="item-info">
+                            <div class="item-name">Tomato</div>
+                            <div class="item-description">Homemade organic roasted tomato soup</div>
+                        </div>
+                        <div class="item-leader"></div>
+                        <div class="item-price">£2.50</div>
+                    </div>
+
+                </div>
+                <!-- END SOUPS SECTION -->
+
+            </div>
+            <!-- END MENU BODY -->
+
+            <!-- ===== DARK FOOTER BAND ===== -->
+            <div class="menu-footer">
+                <p class="footer-tagline">Bon Appétit</p>
+                <p class="footer-text">All dishes prepared fresh &nbsp;·&nbsp; Please inform staff of any allergies</p>
+            </div>
+            <!-- END FOOTER -->
+
         </div>
+        <!-- END MENU CONTAINER -->
 
-        <div class="menu-section">
-            <h2 class="section-title">Soups</h2>
-            
-            <div class="menu-item">
-                <div class="item-info">
-                    <div class="item-name">Carrot and coriander</div>
-                    <div class="item-description">Warming carrot and coriander seed soup with spices</div>
-                </div>
-                <div class="item-price">£2.50</div>
-            </div>
-
-            <div class="menu-item">
-                <div class="item-info">
-                    <div class="item-name">Lentil</div>
-                    <div class="item-description">Hearty red lentil soup with a dash of sour cream</div>
-                </div>
-                <div class="item-price">£2.50</div>
-            </div>
-
-            <div class="menu-item">
-                <div class="item-info">
-                    <div class="item-name">Tomato</div>
-                    <div class="item-description">Homemade organic roasted tomato soup</div>
-                </div>
-                <div class="item-price">£2.50</div>
-            </div>
-        </div>
     </div>
+    <!-- END MENU FRAME -->
+
 </body>
 </html>
