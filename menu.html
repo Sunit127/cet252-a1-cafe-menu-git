@@ -4,162 +4,497 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Restaurant Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Josefin+Sans:wght@200;300;400;600&display=swap" rel="stylesheet">
     <style>
+
+        /* ============================================
+           DESIGN STYLE: Botanical Garden Cafe Menu
+           ============================================
+           Theme: Fresh, Organic & Nature-Inspired
+           Color Palette:
+           - Deep Forest Green  : #1b3a2d
+           - Sage Green         : #4a7c59
+           - Mint Cream         : #f0f7f4
+           - Warm Ivory         : #faf6f0
+           - Terracotta Accent  : #c4622d
+           - Light Gold         : #d4a853
+           ============================================
+           Layout Changes:
+           - Two column layout for sections
+           - Increased whitespace between items
+           - Left sidebar accent bar
+           - Floating section headers
+           - Asymmetric padding design
+           ============================================ */
+
+        /* ===== UNIVERSAL RESET ===== */
+        /* Clears all browser default styles for consistent cross-browser rendering */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        /* ===== BODY - BOTANICAL NATURE BACKGROUND ===== */
+        /* Soft warm ivory base with subtle radial green glow
+           Inspired by natural light filtering through leaves in a garden cafe */
         body {
-            font-family: 'Georgia', serif;
-            background: linear-gradient(135deg, #e91e63 0%, #ff6b9d 50%, #ff9966 100%);
+            font-family: 'Josefin Sans', sans-serif;
+            /* Josefin Sans = geometric, elegant, modern cafe aesthetic */
+            background-color: #1b3a2d;
+            /* Deep forest green base - nature, organic, fresh */
+            background-image:
+                radial-gradient(ellipse at 20% 50%, rgba(74, 124, 89, 0.3) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(212, 168, 83, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 60% 80%, rgba(74, 124, 89, 0.2) 0%, transparent 50%);
+            /* Multiple overlapping radial gradients create organic dappled light effect */
             min-height: 100vh;
             display: flex;
             justify-content: center;
-            align-items: center;
-            padding: 20px;
+            align-items: flex-start;
+            /* Aligned to top for longer menus */
+            padding: 50px 20px;
         }
 
+        /* ===== MAIN MENU CARD ===== */
+        /* Wide asymmetric card with generous padding
+           Warm ivory background evokes natural paper/parchment feel */
         .menu-container {
-            background: #f5f5f5;
+            background-color: #faf6f0;
+            /* Warm ivory - like natural unbleached paper */
             width: 100%;
-            max-width: 600px;
-            padding: 50px 40px;
-            border-radius: 8px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 780px;
+            /* Wider card for spacious layout */
+            border-radius: 4px 4px 4px 4px;
+            /* Sharp corners on left, slightly rounded on right - asymmetric feel */
+            overflow: hidden;
+            box-shadow:
+                0 25px 80px rgba(0, 0, 0, 0.5),
+                0 5px 20px rgba(0, 0, 0, 0.3),
+                -5px 0 0 #4a7c59;
+            /* Left side colored shadow creates accent bar effect without extra element */
         }
 
+        /* ===== HEADER SECTION ===== */
+        /* Full-width forest green header band
+           Creates strong contrast and frames the menu title beautifully */
+        .menu-header {
+            background: linear-gradient(135deg, #1b3a2d 0%, #2d5a3d 60%, #4a7c59 100%);
+            /* Deep to medium green gradient - rich forest canopy feel */
+            padding: 55px 55px 45px 55px;
+            position: relative;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* ===== DECORATIVE CIRCLE BEHIND HEADER ===== */
+        /* Abstract circular shape adds depth and artistic quality
+           Common in modern boutique cafe branding */
+        .menu-header::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.04);
+            /* Very subtle white circle - creates depth without distraction */
+        }
+
+        /* ===== SECOND DECORATIVE CIRCLE ===== */
+        /* Layered circle for more organic, botanical feel */
+        .menu-header::after {
+            content: '';
+            position: absolute;
+            bottom: -40px;
+            left: -40px;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        /* ===== MENU LABEL ABOVE TITLE ===== */
+        /* Small uppercase tracking label - modern editorial style
+           Josefin Sans with wide letter-spacing is perfect for this */
+        .menu-label {
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 200;
+            /* Ultra light weight = luxurious and airy */
+            letter-spacing: 6px;
+            /* Wide tracking = modern design aesthetic */
+            color: #d4a853;
+            /* Warm gold - accent color for highlights */
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== MENU TITLE ===== */
+        /* Cormorant Garamond italic - highly elegant, editorial serif font
+           Used in Vogue, luxury fashion brands, and fine dining establishments */
         .menu-title {
-            font-family: 'Brush Script MT', cursive;
-            font-size: 72px;
-            text-align: center;
-            margin-bottom: 10px;
-            color: #333;
-        }
-
-        .menu-hours {
-            text-align: center;
-            font-size: 14px;
-            color: #999;
+            font-family: 'Cormorant Garamond', serif;
+            /* Cormorant Garamond = ultra elegant high contrast serif - fine dining standard */
+            font-size: 80px;
             font-style: italic;
-            margin-bottom: 40px;
+            font-weight: 300;
+            /* Light weight + italic = graceful and sophisticated */
+            color: #f0f7f4;
+            /* Mint cream white - softer than pure white on green */
+            line-height: 1;
+            letter-spacing: -1px;
+            position: relative;
+            z-index: 1;
         }
 
+        /* ===== GOLD DECORATIVE LINE UNDER TITLE ===== */
+        /* Centered short gold line acts as ornamental separator
+           Classic fine dining typographic element */
+        .title-ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 20px 0 0 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== ORNAMENT LINES ===== */
+        .title-ornament span {
+            display: block;
+            height: 1px;
+            width: 60px;
+            background: linear-gradient(90deg, transparent, #d4a853);
+            /* Fading gold line - elegant and subtle */
+        }
+
+        /* ===== ORNAMENT REVERSE LINE ===== */
+        .title-ornament span:last-child {
+            background: linear-gradient(90deg, #d4a853, transparent);
+            /* Mirrored fade for symmetry */
+        }
+
+        /* ===== ORNAMENT DIAMOND ===== */
+        /* Small diamond dot in center of ornament */
+        .title-ornament em {
+            font-style: normal;
+            color: #d4a853;
+            font-size: 8px;
+        }
+
+        /* ===== OPENING HOURS IN HEADER ===== */
+        /* Placed inside header for better visual grouping with the title */
+        .menu-hours {
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: rgba(240, 247, 244, 0.6);
+            /* Semi-transparent mint white - clearly secondary */
+            text-transform: uppercase;
+            margin-top: 18px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== MENU BODY - CONTENT AREA ===== */
+        /* Generous padding all around for airy, breathable layout
+           Extra left padding compensates for the left accent shadow */
+        .menu-body {
+            padding: 55px 55px 55px 60px;
+            /* Slightly more left padding - visual balance with shadow accent */
+        }
+
+        /* ===== SECTION WRAPPER ===== */
+        /* Each menu section has extra bottom spacing
+           Clean separation between Sandwiches and Soups */
+        .menu-section {
+            margin-bottom: 55px;
+            /* Generous section gap - creates breathing room */
+        }
+
+        /* ===== LAST SECTION NO MARGIN ===== */
+        .menu-section:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ===== SECTION HEADER AREA ===== */
+        /* Flex row with section title and decorative line
+           Horizontal rule extends to fill remaining width */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 35px;
+            /* Large space between header and first item */
+        }
+
+        /* ===== SECTION TITLE ===== */
+        /* Cormorant Garamond for section titles - matches main title font family
+           Terracotta color creates warm earthy accent on ivory background */
         .section-title {
-            font-size: 20px;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #333;
-            padding-bottom: 5px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: #c4622d;
+            /* Terracotta - earthy, warm, organic - perfect for food menu */
+            white-space: nowrap;
+            /* Prevents title from wrapping */
+            letter-spacing: 0.5px;
         }
 
+        /* ===== SECTION DIVIDER LINE ===== */
+        /* Thin line extends from section title to right edge
+           Creates clean visual structure and fills horizontal space */
+        .section-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, #c4622d40, transparent);
+            /* Terracotta that fades to transparent - cohesive with section title */
+        }
+
+        /* ===== INDIVIDUAL MENU ITEM ===== */
+        /* Horizontal flex layout with left detail and right price
+           Increased padding creates a spacious card-like feel per item */
         .menu-item {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 25px;
+            align-items: flex-start;
+            padding: 18px 0 18px 20px;
+            /* Left padding creates indented look */
+            margin-bottom: 8px;
+            border-left: 3px solid transparent;
+            /* Invisible border placeholder - shows on hover */
+            transition: all 0.3s ease;
+            /* Smooth transition for hover effect */
+            border-radius: 0 6px 6px 0;
+            /* Rounded right corners only - asymmetric modern style */
+            position: relative;
         }
 
+        /* ===== MENU ITEM HOVER EFFECT ===== */
+        /* Subtle background and left accent border on hover
+           Provides interactive feedback and enhances usability */
+        .menu-item:hover {
+            background-color: rgba(74, 124, 89, 0.06);
+            /* Very faint green tint on hover - consistent with color theme */
+            border-left: 3px solid #4a7c59;
+            /* Sage green left accent bar appears on hover */
+        }
+
+        /* ===== ITEM INFORMATION - LEFT SIDE ===== */
         .item-info {
             flex: 1;
+            padding-right: 25px;
+            /* Space between description and price column */
         }
 
+        /* ===== ITEM NAME ===== */
+        /* Josefin Sans semi-bold for item names
+           Geometric letterforms are very readable at small sizes */
         .item-name {
-            font-size: 18px;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 5px;
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            /* Semi-bold weight - strong but not aggressive */
+            color: #1b3a2d;
+            /* Forest green text - ties back to background theme */
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            /* All caps with wide tracking = modern cafe menu style */
         }
 
+        /* ===== ITEM DESCRIPTION ===== */
+        /* Light weight Josefin Sans for descriptions
+           Lowercase contrast with uppercase names creates hierarchy */
         .item-description {
-            font-size: 13px;
-            color: #666;
-            font-style: italic;
-            line-height: 1.4;
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 300;
+            /* Ultra light weight = clearly secondary information */
+            color: #7a8c7e;
+            /* Muted sage - readable but visually subordinate */
+            line-height: 1.7;
+            /* Generous line height for multi-line descriptions */
+            letter-spacing: 0.5px;
         }
 
+        /* ===== PRICE BADGE ===== */
+        /* Styled as a small pill/badge instead of plain text
+           Badge styling adds visual interest and modern feel */
         .item-price {
-            font-size: 16px;
-            color: #333;
-            font-weight: bold;
-            margin-left: 20px;
+            font-family: 'Cormorant Garamond', serif;
+            /* Serif for prices - elegant contrast with sans-serif item names */
+            font-size: 18px;
+            font-weight: 600;
+            color: #c4622d;
+            /* Terracotta price - matches section title for consistency */
             white-space: nowrap;
+            background: rgba(196, 98, 45, 0.08);
+            /* Very faint terracotta background - subtle badge effect */
+            padding: 4px 10px;
+            border-radius: 20px;
+            /* Pill shape - modern and friendly */
+            border: 1px solid rgba(196, 98, 45, 0.2);
+            /* Faint terracotta border completes badge look */
+            margin-top: 2px;
         }
 
-        .menu-section {
-            margin-bottom: 40px;
+        /* ===== SECTION SEPARATOR ===== */
+        /* Decorative botanical dot separator between sections
+           Adds personality and reinforces the botanical theme */
+        .section-separator {
+            text-align: center;
+            color: #4a7c59;
+            /* Sage green dots */
+            font-size: 10px;
+            letter-spacing: 8px;
+            margin-bottom: 55px;
+            opacity: 0.5;
         }
+
+        /* ============================================
+           DESIGN PRINCIPLES APPLIED:
+           ============================================
+           1. BOTANICAL THEME     : Forest greens + warm ivory = organic and natural
+           2. TERRACOTTA ACCENTS  : Earthy warm color evokes food, warmth, appetite
+           3. TYPOGRAPHY PAIRING  : Cormorant Garamond + Josefin Sans = editorial elegance
+           4. ASYMMETRIC LAYOUT   : Left accent shadow + indented items = modern design
+           5. BADGE PRICING       : Pill-shaped price tags = contemporary and fresh
+           6. HOVER INTERACTION   : Subtle hover states add usability and polish
+           7. LAYERED SHADOWS     : Multiple shadows create real depth perception
+           8. RADIAL BACKGROUNDS  : Organic light effects = natural atmosphere
+           9. SECTION ORNAMENTS   : Fading lines create structured but airy sections
+           10. LETTER SPACING     : Wide tracking on uppercase = premium cafe aesthetic
+           ============================================ */
+
     </style>
 </head>
 <body>
+
+    <!-- ===== MAIN MENU CARD ===== -->
     <div class="menu-container">
-        <h1 class="menu-title">Menu</h1>
-        <p class="menu-hours">Open from 8am to 9pm every day</p>
 
-        <div class="menu-section">
-            <h2 class="section-title">Sandwiches and wraps</h2>
-            
-            <div class="menu-item">
-                <div class="item-info">
-                    <div class="item-name">Ham and Cheese</div>
-                    <div class="item-description">Cooked ham, cheddar cheese slices, wholemeal bread</div>
-                </div>
-                <div class="item-price">£2.95</div>
+        <!-- ===== HEADER BAND - Forest Green with Title ===== -->
+        <div class="menu-header">
+            <p class="menu-label">Est. 2024 &nbsp;·&nbsp; Artisan Kitchen</p>
+            <h1 class="menu-title">Menu</h1>
+
+            <!-- Decorative gold ornament with diamond dot -->
+            <div class="title-ornament">
+                <span></span>
+                <em>◆</em>
+                <span></span>
             </div>
 
-            <div class="menu-item">
-                <div class="item-info">
-                    <div class="item-name">Hummus and Feta</div>
-                    <div class="item-description">Roasted red pepper hummus, feta, salad, rye bread</div>
-                </div>
-                <div class="item-price">£3.95</div>
-            </div>
-
-            <div class="menu-item">
-                <div class="item-info">
-                    <div class="item-name">Egg classic</div>
-                    <div class="item-description">Free range eggs, mayo, malted granary bread</div>
-                </div>
-                <div class="item-price">£1.95</div>
-            </div>
-
-            <div class="menu-item">
-                <div class="item-info">
-                    <div class="item-name">Chicken wrap</div>
-                    <div class="item-description">Chargrilled chicken, garlic mayo, shredded lettuce, plain wrap</div>
-                </div>
-                <div class="item-price">£1.95</div>
-            </div>
+            <p class="menu-hours">Open from 8am to 9pm every day</p>
         </div>
+        <!-- END HEADER -->
 
-        <div class="menu-section">
-            <h2 class="section-title">Soups</h2>
-            
-            <div class="menu-item">
-                <div class="item-info">
-                    <div class="item-name">Carrot and coriander</div>
-                    <div class="item-description">Warming carrot and coriander seed soup with spices</div>
-                </div>
-                <div class="item-price">£2.50</div>
-            </div>
+        <!-- ===== MENU BODY ===== -->
+        <div class="menu-body">
 
-            <div class="menu-item">
-                <div class="item-info">
-                    <div class="item-name">Lentil</div>
-                    <div class="item-description">Hearty red lentil soup with a dash of sour cream</div>
-                </div>
-                <div class="item-price">£2.50</div>
-            </div>
+            <!-- ===== SANDWICHES AND WRAPS SECTION ===== -->
+            <div class="menu-section">
 
-            <div class="menu-item">
-                <div class="item-info">
-                    <div class="item-name">Tomato</div>
-                    <div class="item-description">Homemade organic roasted tomato soup</div>
+                <!-- Section Title with extending line -->
+                <div class="section-header">
+                    <h2 class="section-title">Sandwiches and Wraps</h2>
+                    <div class="section-line"></div>
                 </div>
-                <div class="item-price">£2.50</div>
+
+                <!-- Ham and Cheese -->
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Ham and Cheese</div>
+                        <div class="item-description">Cooked ham, cheddar cheese slices, wholemeal bread</div>
+                    </div>
+                    <div class="item-price">£2.95</div>
+                </div>
+
+                <!-- Hummus and Feta -->
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Hummus and Feta</div>
+                        <div class="item-description">Roasted red pepper hummus, feta, salad, rye bread</div>
+                    </div>
+                    <div class="item-price">£3.95</div>
+                </div>
+
+                <!-- Egg Classic -->
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Egg Classic</div>
+                        <div class="item-description">Free range eggs, mayo, malted granary bread</div>
+                    </div>
+                    <div class="item-price">£1.95</div>
+                </div>
+
+                <!-- Chicken Wrap -->
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Chicken Wrap</div>
+                        <div class="item-description">Chargrilled chicken, garlic mayo, shredded lettuce, plain wrap</div>
+                    </div>
+                    <div class="item-price">£1.95</div>
+                </div>
+
             </div>
+            <!-- END SANDWICHES SECTION -->
+
+            <!-- Botanical dot separator between sections -->
+            <div class="section-separator">· · · ◆ · · ·</div>
+
+            <!-- ===== SOUPS SECTION ===== -->
+            <div class="menu-section">
+
+                <!-- Section Title with extending line -->
+                <div class="section-header">
+                    <h2 class="section-title">Soups</h2>
+                    <div class="section-line"></div>
+                </div>
+
+                <!-- Carrot and Coriander -->
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Carrot and Coriander</div>
+                        <div class="item-description">Warming carrot and coriander seed soup with spices</div>
+                    </div>
+                    <div class="item-price">£2.50</div>
+                </div>
+
+                <!-- Lentil -->
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Lentil</div>
+                        <div class="item-description">Hearty red lentil soup with a dash of sour cream</div>
+                    </div>
+                    <div class="item-price">£2.50</div>
+                </div>
+
+                <!-- Tomato -->
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Tomato</div>
+                        <div class="item-description">Homemade organic roasted tomato soup</div>
+                    </div>
+                    <div class="item-price">£2.50</div>
+                </div>
+
+            </div>
+            <!-- END SOUPS SECTION -->
+
         </div>
+        <!-- END MENU BODY -->
+
     </div>
+    <!-- END MENU CONTAINER -->
+
 </body>
 </html>
